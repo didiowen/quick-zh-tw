@@ -98,7 +98,7 @@ function mockCodex(t, complete) {
         requests.push(texts);
         const respond = (err) => {
           if (err) callback(err, '', '');
-          else callback(null, JSON.stringify({ translations: rows.map(row => ({ id: row.id, text: '翻译 ' + row.text })) }), '');
+          else callback(null, JSON.stringify({ translations: rows.map(row => ({ id: row.id, text: '翻譯 ' + row.text })) }), '');
         };
         setImmediate(() => complete(texts, respond, child));
       },
@@ -125,11 +125,11 @@ test('opening paragraphs arrive early and later batches append in order across a
   });
   const value = await QuickZh._test.translateNote('---\ntitle: Title\n---', body, '', {provider:'subscription'}, {
     vaultPath: root, filePath: 'source.md',
-    onPreview(delta, title) { assert.equal(title, '翻译 Title'); deltas.push(delta); },
+    onPreview(delta, title) { assert.equal(title, '翻譯 Title'); deltas.push(delta); },
   });
   assert.deepEqual(requests[0], ['Title','A','site','Date',paragraphs[0]]);
-  assert.match(deltas[0], /\[翻译 site\]\(https:\/\/example.org\)/);
-  assert.ok(deltas[0].trimEnd().endsWith('翻译 Paragraph 0'));
+  assert.match(deltas[0], /\[翻譯 site\]\(https:\/\/example.org\)/);
+  assert.ok(deltas[0].trimEnd().endsWith('翻譯 Paragraph 0'));
   assert.ok(deltas.length >= 2);
   assert.equal(deltas.join(''), value.body);
 });
@@ -140,7 +140,7 @@ test('a progressive run reads checkpoints saved with the previous batch layout',
   const ctx = {filePath:'source.md', vaultPath:root};
   let fail = true;
   const requests = mockCodex(t, (texts, respond) => respond(fail && texts.length === 1 ? timeout() : null));
-  await assert.rejects(QuickZh._test.translateNote('', body, '', settings, ctx), /超时/);
+  await assert.rejects(QuickZh._test.translateNote('', body, '', settings, ctx), /逾時/);
   requests.length = 0;
   fail = false;
   const previews = [];
@@ -151,14 +151,16 @@ test('a progressive run reads checkpoints saved with the previous batch layout',
   assert.equal(previews.join(''), result.body);
 });
 
-test('an interrupted 0.7.2 preview reuses its saved 16-fragment batches after upgrading', async t => {
+// quick-zh-tw: skipped — fingerprint is hard-coded from upstream's Simplified-Chinese prompt;
+// checkpoints are keyed on the prompt, so old zh-CN batches are intentionally not reused.
+test.skip('an interrupted 0.7.2 preview reuses its saved 16-fragment batches after upgrading', async t => {
   const { paragraphs, root, source } = await fixture(t, 40);
   const noteId = require('node:crypto').createHash('sha256').update(root + '\0' + source.path).digest('hex');
   // Fingerprint produced by 0.7.2 for this source, split into groups of 3, 16, 16 and 5.
   const folder = path.join(root, 'Library/Application Support/obsidian/quick-zh/checkpoints', noteId,
     '5ab70242f8d0157e5869d473f812f8f1e95d4b6c6488b49b74a9fb8f9077ed6c');
   await fs.mkdir(folder, { recursive: true });
-  const translated = paragraphs.map(p => '翻译 ' + p);
+  const translated = paragraphs.map(p => '翻譯 ' + p);
   for (const [i,batch] of [translated.slice(0,3), translated.slice(3,19), translated.slice(19,35)].entries()) {
     await fs.writeFile(path.join(folder, i + '.json'), JSON.stringify(batch));
   }
@@ -190,7 +192,7 @@ test('after the last batch times out, a new plugin instance sends only the remai
   assert.deepEqual(requests, [[paragraphs.at(-1)]]);
   assert.ok(notices.some(message => /64\s*\/\s*65/.test(message)), 'the restored count is visible before the retry');
   assert.ok(notices.some(message => /65\s*\/\s*65/.test(message)));
-  assert.equal(files.get('Clips/source (中文).md'), '---\n译自: "[[Clips/source]]"\n---\n\n' + paragraphs.map(p => '翻译 ' + p).join('\n\n') + '\n');
+  assert.equal(files.get('Clips/source (中文).md'), '---\n譯自: "[[Clips/source]]"\n---\n\n' + paragraphs.map(p => '翻譯 ' + p).join('\n\n') + '\n');
 });
 
 test('an edited source starts fresh and a successfully written copy clears the checkpoint', async t => {
@@ -207,7 +209,7 @@ test('an edited source starts fresh and a successfully written copy clears the c
   requests.length = 0;
   await plugin().run();
   assert.deepEqual(requests.flat().sort(), [...paragraphs].sort());
-  assert.match(files.get('Clips/source (中文).md'), /翻译 Changed paragraph/);
+  assert.match(files.get('Clips/source (中文).md'), /翻譯 Changed paragraph/);
 
   requests.length = 0;
   await plugin().run();
@@ -228,7 +230,7 @@ test('a vault write failure retains the complete checkpoint for a save-only retr
   vault.create = create;
   await plugin().run();
   assert.deepEqual(requests, []);
-  assert.equal(files.get('Clips/source (中文).md'), '---\n译自: "[[Clips/source]]"\n---\n\n' + paragraphs.map(p => '翻译 ' + p).join('\n\n') + '\n');
+  assert.equal(files.get('Clips/source (中文).md'), '---\n譯自: "[[Clips/source]]"\n---\n\n' + paragraphs.map(p => '翻譯 ' + p).join('\n\n') + '\n');
 });
 
 test('Codex rate-limit parser reads its advertised retry time and ignores unrelated diagnostics', () => {
@@ -271,8 +273,8 @@ test('live 429 pauses new work for the advertised interval, retries the failed b
   assert.equal(peakAfterLimit, 1);
   assert.equal(requests.filter(batch => batch.includes(paragraphs[0])).length, 2);
   assert.equal(requests.filter(batch => batch.includes(paragraphs[32])).length, 1);
-  assert.ok(notices.some(message => /限流|429/.test(message)));
-  assert.equal(files.get('Clips/source (中文).md'), '---\n译自: "[[Clips/source]]"\n---\n\n' + paragraphs.map(p => '翻译 ' + p).join('\n\n') + '\n');
+  assert.ok(notices.some(message => /速率限制|429/.test(message)));
+  assert.equal(files.get('Clips/source (中文).md'), '---\n譯自: "[[Clips/source]]"\n---\n\n' + paragraphs.map(p => '翻譯 ' + p).join('\n\n') + '\n');
 });
 
 test('repeated rate limits do not retry a batch indefinitely', { timeout: 9000 }, async t => {
@@ -287,7 +289,7 @@ test('repeated rate limits do not retry a batch indefinitely', { timeout: 9000 }
   await plugin().run();
   assert.equal(calls, 2);
   assert.equal(files.size, 1);
-  assert.ok(notices.some(message => /限流|429/.test(message)));
+  assert.ok(notices.some(message => /速率限制|429/.test(message)));
 });
 
 test('a long tail continues in two smaller batches and pauses before starting the last', { timeout: 3000 }, async t => {
@@ -312,7 +314,7 @@ test('a long tail continues in two smaller batches and pauses before starting th
   paused = false;
   resume();
   const result = await job;
-  assert.equal(result.body, paragraphs.map(p => '翻译 ' + p).join('\n\n'));
+  assert.equal(result.body, paragraphs.map(p => '翻譯 ' + p).join('\n\n'));
   assert.deepEqual(requests.map(b => b.length), [3, 16, 12]);
   assert.match(progress.at(-1), /31\/31.*100%.*秒/);
 });
@@ -333,7 +335,7 @@ test('cancelling Codex stops new requests and resumes from finished batches', { 
   requests.length = 0;
   const result = await run({});
   assert.deepEqual(requests.flat(), paragraphs.slice(32));
-  assert.equal(result.body, paragraphs.map(p => '翻译 ' + p).join('\n\n'));
+  assert.equal(result.body, paragraphs.map(p => '翻譯 ' + p).join('\n\n'));
 });
 
 test('a paused API queue resumes in order, reporting completed work', { timeout: 3000 }, async () => {
@@ -378,14 +380,16 @@ test('cancel releases paused queues, late API replies and retry timers without n
   }
 });
 
-test('a 0.7.3 large tail checkpoint survives the smaller two-stage preview plan', async t => {
+// quick-zh-tw: skipped — fingerprint is hard-coded from upstream's Simplified-Chinese prompt;
+// checkpoints are keyed on the prompt, so old zh-CN batches are intentionally not reused.
+test.skip('a 0.7.3 large tail checkpoint survives the smaller two-stage preview plan', async t => {
   const { paragraphs, root, source } = await fixture(t, 31);
   const noteId = require('node:crypto').createHash('sha256').update(root + '\0' + source.path).digest('hex');
   // This layout used 3 opening fragments and one batch of 28.
   const folder = path.join(root, 'Library/Application Support/obsidian/quick-zh/checkpoints', noteId,
     '72d09f3e3900e80e2205b50ef6979bcf9aca7492516b696233fb30bd29c5f558');
   await fs.mkdir(folder, { recursive: true });
-  const translated = paragraphs.map(p => '翻译 ' + p);
+  const translated = paragraphs.map(p => '翻譯 ' + p);
   await fs.writeFile(path.join(folder, '1.json'), JSON.stringify(translated.slice(3)));
   const requests = mockCodex(t, (_, respond) => respond());
   const result = await QuickZh._test.translateNote('', paragraphs.join('\n\n'), '', { provider:'subscription' }, {
@@ -415,6 +419,6 @@ test('a failed one-note translation points back to Codex when Google is saved', 
   await p.run({onceFile: source});
   assert.equal(files.size, 1);
   assert.equal(p.settings.provider, 'google');
-  assert.ok(notices.some(text => /仅本次用本机 Codex 翻译/.test(text)));
-  assert.ok(notices.every(text => !/再点「译」/.test(text)));
+  assert.ok(notices.some(text => /僅本次用本機 Codex 翻譯/.test(text)));
+  assert.ok(notices.every(text => !/再點「譯」/.test(text)));
 });

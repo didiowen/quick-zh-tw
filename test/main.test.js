@@ -67,9 +67,9 @@ test('mapConcurrent preserves order and respects the concurrency limit', async (
 });
 
 test('uniquePath never overwrites an existing translated note', () => {
-  const existing = new Set(['folder/中文标题.md', 'folder/中文标题 1.md']);
+  const existing = new Set(['folder/中文標題.md', 'folder/中文標題 1.md']);
   const vault = { getAbstractFileByPath: path => existing.has(path) ? {} : null };
-  assert.equal(uniquePath(vault, 'folder/', '中文标题'), 'folder/中文标题 2.md');
+  assert.equal(uniquePath(vault, 'folder/', '中文標題'), 'folder/中文標題 2.md');
 });
 
 test('sanitize removes characters that are invalid in note names', () => {
@@ -345,11 +345,11 @@ for (const provider of ['google', 'deepl', 'deepseek', 'openai', 'claude']) {
 
 test('service errors use actionable messages without echoing the response body', () => {
   const { failureMessage } = QuickZh._test;
-  for (const [status, hint] of [[401,'Key'], [403,'权限'], [429,'并发'], [456,'额度'], [503,'稍后']]) {
+  for (const [status, hint] of [[401,'Key'], [403,'權限'], [429,'並行'], [456,'額度'], [503,'稍後']]) {
     const message = failureMessage({status, message:'private'});
     assert.ok(message.includes(hint));
     assert.ok(!message.includes('private'));
   }
   assert.match(failureMessage(new Error('Request failed, status 401')), /Key/);
-  assert.match(failureMessage(new Error('net::ERR_NETWORK_CHANGED')), /网络/);
+  assert.match(failureMessage(new Error('net::ERR_NETWORK_CHANGED')), /網路/);
 });

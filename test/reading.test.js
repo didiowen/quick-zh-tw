@@ -11,11 +11,11 @@ const { paragraphAt, claimsReadingMenu } = require('../main.js')._test;
 Module._load = load;
 
 const pairs = [{ source: 'first' }, { source: 'second' }, { source: 'third' }];
-const text = '---\n译自: "[[Source]]"\n---\n\n**相同**\n\n开头 [[Notes|笔记]] 和 [资料](a(b).md) 结尾。\n\n相同';
+const text = '---\n譯自: "[[Source]]"\n---\n\n**相同**\n\n開頭 [[Notes|筆記]] 和 [資料](a(b).md) 結尾。\n\n相同';
 
 test('reading view matches a complete paragraph across rendered links and emphasis', () => {
-  assert.equal(paragraphAt(pairs, text, null, '', { paragraph: '开头 笔记 和 资料 结尾。' }), pairs[1]);
-  assert.equal(paragraphAt(pairs, text, null, '笔记和资料结尾'), pairs[1]);
+  assert.equal(paragraphAt(pairs, text, null, '', { paragraph: '開頭 筆記 和 資料 結尾。' }), pairs[1]);
+  assert.equal(paragraphAt(pairs, text, null, '筆記和資料結尾'), pairs[1]);
   assert.equal(paragraphAt(pairs, text, null, 'Notes'), null);
 });
 

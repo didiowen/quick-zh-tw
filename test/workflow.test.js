@@ -34,7 +34,7 @@ Module._load = function(id, ...args) {
   if (id !== 'obsidian') return load.call(this, id, ...args);
   return { TFile, Modal, Platform: { isDesktopApp: true, isMacOS: true }, Plugin: class {}, PluginSettingTab: class {}, addIcon() {},
     Notice: class { hide() {} setMessage() {} },
-    async requestUrl({url}) { requests++; return {json: [[['译' + new URL(url).searchParams.get('q')]]]}; },
+    async requestUrl({url}) { requests++; return {json: [[['譯' + new URL(url).searchParams.get('q')]]]}; },
   };
 };
 const Plugin = require('../main.js');
@@ -55,9 +55,9 @@ async function setup() {
     },
     async modify(file, text) { file.text = text; },
   };
-  // Stands in for Obsidian's index: reads the 译自 property from the file text.
+  // Stands in for Obsidian's index: reads the 譯自 property from the file text.
   const metadataCache = {
-    getFileCache: f => ({ frontmatter: { 译自: f.text.match(/^译自: "(.*)"$/m)?.[1] } }),
+    getFileCache: f => ({ frontmatter: { 譯自: f.text.match(/^譯自: "(.*)"$/m)?.[1] } }),
     getFirstLinkpathDest: link => files.find(f => f.path === link + '.md'),
     fileToLinktext: f => f.path.slice(0, -3),
   };
@@ -82,22 +82,22 @@ test('first-use dismissal never dispatches content, consent is per engine', asyn
   await p.run();
   assert.equal(files.length,1);
   assert.equal(requests,before);
-  app.answers.push('开始翻译');
+  app.answers.push('開始翻譯');
   await p.run();
   assert.equal(files.length,2);
   assert.equal(await p.confirmProvider({provider:'deepseek'},files[0]),false);
-  assert.deepEqual(app.prompts,['翻译前确认','翻译前确认','翻译前确认']);
+  assert.deepEqual(app.prompts,['翻譯前確認','翻譯前確認','翻譯前確認']);
 });
 
 test('repeat opens the saved copy across reload without a new request, explicit copy never overwrites',async () => {
   const {p,start,app,w,files,source,db} = await setup();
-  app.answers.push('开始翻译');
+  app.answers.push('開始翻譯');
   await p.run();
   const old = files[1], before = requests;
   assert.ok(!JSON.stringify([...db]).includes('First'));
   w.current=source;
   const reloaded=await start();
-  app.answers.push('打开已有译文');
+  app.answers.push('開啟已有譯文');
   await reloaded.run();
   assert.equal(w.current,old);
   assert.equal(requests,before);
@@ -106,21 +106,21 @@ test('repeat opens the saved copy across reload without a new request, explicit 
   await reloaded.run();
   assert.equal(files.length,3);
   assert.equal(files[2].path,'Source (中文) 1.md');
-  assert.deepEqual(app.prompts,['翻译前确认','已有译文','已有译文']);
+  assert.deepEqual(app.prompts,['翻譯前確認','已有譯文','已有譯文']);
 });
 
 test('translation links back to its source and survives renames',async () => {
   const {p,app,files,source} = await setup();
-  app.answers.push('开始翻译');
+  app.answers.push('開始翻譯');
   await p.run();
   const out=files[1];
-  assert.equal(out.text,'---\ntags: [a]\n译自: "[[Source]]"\n---\n\n译First\n\n译Next\n');
+  assert.equal(out.text,'---\ntags: [a]\n譯自: "[[Source]]"\n---\n\n譯First\n\n譯Next\n');
   source.path='Renamed.md';
   p.updatePaths(source,'Source.md');
   const result=await p.translationFor(out);
   assert.equal(result.sourcePath,'Renamed.md');
   assert.deepEqual(result.pairs.map(t=>t.source),['First','Next']);
-  assert.deepEqual(result.pairs.map(t=>t.translation),['译First','译Next']);
+  assert.deepEqual(result.pairs.map(t=>t.translation),['譯First','譯Next']);
   p.updatePaths(source);
   assert.equal(await p.translationFor(out),null);
 });
@@ -128,25 +128,25 @@ test('translation links back to its source and survives renames',async () => {
 test('editing one paragraph keeps the others matched',async () => {
   const {p,app,files,source} = await setup();
   source.text='First\n\nMiddle\n\nNext';
-  app.answers.push('开始翻译');
+  app.answers.push('開始翻譯');
   await p.run();
   const out=files[1];
-  out.text=out.text.replace('译Next','译Next 改过');
+  out.text=out.text.replace('譯Next','譯Next 改過');
   assert.deepEqual((await p.translationFor(out)).pairs.map(t=>t.source),['First','Middle','Next']);
-  out.text=out.text.replace('译First\n\n','译First\n\n我加的说明\n\n');
+  out.text=out.text.replace('譯First\n\n','譯First\n\n我加的說明\n\n');
   assert.deepEqual((await p.translationFor(out)).pairs.map(t=>t.source),['First',null,'Middle',null]);
 });
 
-test('another device finds the translation through its 译自 property',async () => {
+test('another device finds the translation through its 譯自 property',async () => {
   const {p,start,app,w,db,files,source} = await setup();
-  app.answers.push('开始翻译');
+  app.answers.push('開始翻譯');
   await p.run();
   db.clear();
   const fresh=await start();
   assert.equal(fresh.sourceOf(files[1]),source);
   assert.deepEqual((await fresh.translationFor(files[1])).pairs.map(t=>t.source),['First','Next']);
   w.current=source;
-  app.answers.push('打开已有译文');
+  app.answers.push('開啟已有譯文');
   await fresh.run();
   assert.equal(w.current,files[1]);
   assert.equal(files.length,2);
@@ -154,34 +154,34 @@ test('another device finds the translation through its 译自 property',async ()
 
 test('an updated source can refresh the existing translation in place',async () => {
   const {p,app,w,files,source} = await setup();
-  app.answers.push('开始翻译');
+  app.answers.push('開始翻譯');
   await p.run();
   source.text=source.text.replace('Next','Later');
   w.current=source;
-  app.answers.push('更新译文');
+  app.answers.push('更新譯文');
   await p.run();
   assert.equal(files.length,2);
-  assert.match(files[1].text,/译Later/);
+  assert.match(files[1].text,/譯Later/);
   assert.equal(app.prompts.at(-1),'原文已更新');
 });
 
 test('updating warns when the translation was edited by hand',async () => {
   const {p,app,w,files,source} = await setup();
-  app.answers.push('开始翻译');
+  app.answers.push('開始翻譯');
   await p.run();
   w.current=source;
   await p.run();
-  assert.ok(!app.lines.some(line => line.includes('改过')));
-  files[1].text+='\n我的批注\n';
+  assert.ok(!app.lines.some(line => line.includes('改過')));
+  files[1].text+='\n我的批註\n';
   await p.run();
-  assert.equal(app.prompts.at(-1),'已有译文');
-  assert.ok(app.lines.some(line => line.includes('这份译文改过')));
+  assert.equal(app.prompts.at(-1),'已有譯文');
+  assert.ok(app.lines.some(line => line.includes('這份譯文改過')));
   assert.equal(files.length,2);
 });
 
 test('opening an existing translation focuses its already open tab', async () => {
   const {p, app, w, files, source} = await setup();
-  app.answers.push('开始翻译');
+  app.answers.push('開始翻譯');
   await p.run();
   w.current = source;
   const leaf = { view: { file: files[1] } };
@@ -189,7 +189,7 @@ test('opening an existing translation focuses its already open tab', async () =>
   w.getLeaf = () => assert.fail('unexpected new tab');
   w.revealLeaf = async () => {};
   w.setActiveLeaf = target => { w.current = target.view.file; };
-  app.answers.push('打开已有译文');
+  app.answers.push('開啟已有譯文');
   await p.run();
   assert.equal(w.current, files[1]);
 });
@@ -212,16 +212,16 @@ test('nested output folders apply to copies only and updates preserve concurrent
   const {p, app, files, source, w} = await setup();
   const made = [];
   app.vault.createFolder = async path => { made.push(path); };
-  p.settings.outputFolder = '译文/阅读';
-  app.answers.push('开始翻译');
+  p.settings.outputFolder = '譯文/閱讀';
+  app.answers.push('開始翻譯');
   await p.run();
-  assert.deepEqual(made, ['译文', '译文/阅读']);
+  assert.deepEqual(made, ['譯文', '譯文/閱讀']);
   const output = files[1];
-  assert.equal(output.path, '译文/阅读/Source (中文).md');
+  assert.equal(output.path, '譯文/閱讀/Source (中文).md');
   w.current = source;
   source.text += '\n\nAdded';
   p.settings.outputFolder = 'Other';
-  app.answers.push('更新译文');
+  app.answers.push('更新譯文');
   await p.run();
   assert.match(output.text, /Added/);
   assert.equal(files.length, 2);
@@ -231,7 +231,7 @@ test('nested output folders apply to copies only and updates preserve concurrent
     file.text = 'manual edit';
     file.text = update(file.text);
   };
-  app.answers.push('更新译文');
+  app.answers.push('更新譯文');
   await p.run();
   assert.equal(output.text, 'manual edit');
 });
@@ -283,16 +283,16 @@ test('Codex is discoverable but inactive by default and cancel only checks login
 for (const [output, error, hint] of [
   ['Logged in using an API key', null, 'API Key'],
   ['Not logged in using ChatGPT', null, 'codex login'],
-  ['Not logged in', new Error(), '尚未登录'],
+  ['Not logged in', new Error(), '尚未登入'],
   ['', {code:'ENOENT'}, '找不到'],
-  ['', {killed:true}, '超时'],
+  ['', {killed:true}, '逾時'],
 ]) {
   test('Codex check stops without fallback: ' + hint, async t => {
     const calls = loginStub(t, output, error);
     const {p, app, files, source} = await setup();
     source.extension = 'md';
     const before = requests;
-    app.answers.push('关闭');
+    app.answers.push('關閉');
     await p.offerCodex();
     assert.ok(app.lines[0].includes(hint));
     assert.equal(calls.length, 1);
@@ -306,7 +306,7 @@ test('a tab switch during login never sends the newly active note', async t => {
   const {p, app, source, w} = await setup();
   source.extension = 'md';
   loginStub(t, 'Logged in using ChatGPT', null, () => { w.current = new TFile('Other.md'); });
-  app.answers.push('仅翻译这篇');
+  app.answers.push('僅翻譯這篇');
   p.run = () => assert.fail('unexpected translation');
   await p.offerCodex();
 });

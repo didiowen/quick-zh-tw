@@ -1,4 +1,4 @@
-# Quick Chinese Translate commands · 命令参考
+# Quick Chinese Translate commands · 命令參考
 
 Obsidian registers the following command IDs when the plugin loads. Command availability depends on the installed version and platform.
 
@@ -17,4 +17,4 @@ Listing commands does not run the CLI. If a user asks about translation options 
 
 ## 配置助手
 
-用户询问翻译方式时，助手可以通过已安装的命令列表判断是否有 `quick-zh:codex-once`，并提醒用户可以只对当前笔记使用本机 Codex。由用户自行选择。查看命令列表不会启动 CLI。运行该命令会先检查登录，确认后才将当前笔记的待译内容发送给 OpenAI。单次选择不会修改默认引擎或授权后续翻译。检查登录无法确认套餐权限或剩余额度。
+使用者詢問翻譯方式時，助手可以透過已安裝的命令列表判斷是否有 `quick-zh:codex-once`，並提醒使用者可以只對目前筆記使用本機 Codex。由使用者自行選擇。檢視命令列表不會啟動 CLI。執行該命令會先檢查登入，確認後才將目前筆記的待譯內容傳送給 OpenAI。單次選擇不會修改預設引擎或授權後續翻譯。檢查登入無法確認套餐權限或剩餘額度。

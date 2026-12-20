@@ -13,7 +13,7 @@ try {
       requestUrl: async ({ url }) => {
         const text = new URL(url).searchParams.get('q');
         sent.push(text);
-        return { json: [[['译' + text.replace(/[\x21-\x7e]/g, c => String.fromCharCode(c.charCodeAt(0) + 0xfee0))]]] };
+        return { json: [[['譯' + text.replace(/[\x21-\x7e]/g, c => String.fromCharCode(c.charCodeAt(0) + 0xfee0))]]] };
       },
     };
   };
@@ -33,7 +33,7 @@ test('wiki links retain exact destinations, including fragments, embeds and tabl
   const body = refs.join('\n') + '\n[[Field Notes|Label]]\n| [[Notes\\|Alias]] |';
   const result = await translate(body);
   assert.deepEqual(sent, ['Label', 'Alias']);
-  assert.equal(result.body, refs.join('\n') + '\n[[Field Notes|译Ｌａｂｅｌ]]\n| [[Notes\\|译Ａｌｉａｓ]] |');
+  assert.equal(result.body, refs.join('\n') + '\n[[Field Notes|譯Ｌａｂｅｌ]]\n| [[Notes\\|譯Ａｌｉａｓ]] |');
   assert.deepEqual(result.pairs, [{ source: body, translation: result.body }]);
 });
 
@@ -42,7 +42,7 @@ test('Markdown links translate labels only, including local paths, quoted titles
     '[More](https://example.org/wiki/Item_(test))\nhttps://example.org/wiki/Item_(other)\n[link][id]\n[id]: Notes.md';
   const result = await translate(body);
   assert.deepEqual(sent, ['File', 'Alt', 'More']);
-  assert.equal(result.body, body.replace('[File]', '[译Ｆｉｌｅ]').replace('[Alt]', '[译Ａｌｔ]').replace('[More]', '[译Ｍｏｒｅ]'));
+  assert.equal(result.body, body.replace('[File]', '[譯Ｆｉｌｅ]').replace('[Alt]', '[譯Ａｌｔ]').replace('[More]', '[譯Ｍｏｒｅ]'));
 });
 
 test('marks, indentation, code, math and block boundaries survive full-width punctuation conversion', async () => {
@@ -53,23 +53,23 @@ test('marks, indentation, code, math and block boundaries survive full-width pun
     '', 'After',
   ];
   const body = lines.join('\n');
-  const expected = body.replace('Title','译Ｔｉｔｌｅ').replace('Tip','译Ｔｉｐ').replace('Todo','译Ｔｏｄｏ')
-    .replace('Item','译Ｉｔｅｍ').replace('Done','译Ｄｏｎｅ').replace('One','译Ｏｎｅ').replace('Two','译Ｔｗｏ').replace('After','译Ａｆｔｅｒ');
+  const expected = body.replace('Title','譯Ｔｉｔｌｅ').replace('Tip','譯Ｔｉｐ').replace('Todo','譯Ｔｏｄｏ')
+    .replace('Item','譯Ｉｔｅｍ').replace('Done','譯Ｄｏｎｅ').replace('One','譯Ｏｎｅ').replace('Two','譯Ｔｗｏ').replace('After','譯Ａｆｔｅｒ');
   const result = await translate(body);
   assert.deepEqual(sent, ['Title','Tip','Todo','Item','Done','One','Two','After']);
   assert.equal(result.body, expected);
   assert.equal(result.pairs.length, 3);
   assert.deepEqual(result.pairs[0], { source: lines.slice(0, 5).join('\n'), translation: expected.split('\n\n')[0] });
-  assert.deepEqual(result.pairs[2], { source: 'After', translation: '译Ａｆｔｅｒ' });
+  assert.deepEqual(result.pairs[2], { source: 'After', translation: '譯Ａｆｔｅｒ' });
 });
 
 test('frontmatter link targets are protected and excluded from comparison pairs', async () => {
   const fm = '---\ntitle: "Book [[Field Notes]]"\ndescription: >-\n  Keep this scalar\nsource: link\n---';
   const result = await translate('Content', fm);
   assert.deepEqual(sent, ['Book', 'Content']);
-  assert.equal(result.fm, fm.replace('Book', '译Ｂｏｏｋ'));
-  assert.equal(result.title, '译Ｂｏｏｋ [[Field Notes]]');
-  assert.deepEqual(result.pairs, [{ source: 'Content', translation: '译Ｃｏｎｔｅｎｔ' }]);
+  assert.equal(result.fm, fm.replace('Book', '譯Ｂｏｏｋ'));
+  assert.equal(result.title, '譯Ｂｏｏｋ [[Field Notes]]');
+  assert.deepEqual(result.pairs, [{ source: 'Content', translation: '譯Ｃｏｎｔｅｎｔ' }]);
 });
 
 test('long request splits preserve offset mapping, emoji and repeated whitespace without new paragraph breaks', async () => {

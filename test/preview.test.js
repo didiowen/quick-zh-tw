@@ -91,16 +91,16 @@ async function fixture() {
 
 test('preview becomes the saved copy without activating its background tab', async () => {
   const { session, workspace, output, leaves, opened } = await fixture();
-  await session.append('第一段', '中文标题');
+  await session.append('第一段', '中文標題');
   const { view } = leaves[0];
   assert.equal(workspace.activeLeaf, leaves[0]);
-  assert.equal(view.heading.textContent, '中文标题');
+  assert.equal(view.heading.textContent, '中文標題');
   assert.equal(view.body.className, 'quick-zh-preview-body');
   const first = view.body.children[0];
   view.contentEl.scrollTop = 220;
   const other = { view: { file: new TFile('Other') } };
   workspace.setActiveLeaf(other);
-  await session.append('第二段', '中文标题');
+  await session.append('第二段', '中文標題');
   assert.equal(await session.complete(output), true);
   assert.equal(workspace.activeLeaf, other);
   assert.equal(view.contentEl.scrollTop, 220);
@@ -113,10 +113,10 @@ test('preview becomes the saved copy without activating its background tab', asy
 
 test('failure preserves translated paragraphs and offers the original note for resuming', async () => {
   const { session, source, leaves, opened } = await fixture();
-  await session.append('已经译好的段落', '中文标题');
+  await session.append('已經譯好的段落', '中文標題');
   session.pause();
   const { view } = leaves[0];
-  assert.equal(view.body.children[0].textContent, '已经译好的段落');
+  assert.equal(view.body.children[0].textContent, '已經譯好的段落');
   await view.footer.children.at(-1).onclick();
   assert.deepEqual(opened, [source]);
 });
@@ -149,7 +149,7 @@ test('switching notes before the first batch suppresses automatic opening', asyn
 
 test('scroll position follows the visible paragraph after switching away from a preview', async () => {
   const { plugin, session, workspace, output, leaves } = await fixture();
-  await session.append('第一段\n\n第二段', '标题');
+  await session.append('第一段\n\n第二段', '標題');
   const { view } = leaves[0];
   view.contentEl.clientHeight = 400;
   view.contentEl.scrollTop = 100;
@@ -168,7 +168,7 @@ test('scroll position follows the visible paragraph after switching away from a 
 
 test('cancellation keeps the partial preview and removes the busy status', async () => {
   const { session, leaves } = await fixture();
-  await session.append('前半段', '译文');
+  await session.append('前半段', '譯文');
   session.pause(true);
   const { view } = leaves[0];
   assert.match(view.footer.children[0].textContent, /已取消/);
@@ -177,7 +177,7 @@ test('cancellation keeps the partial preview and removes the busy status', async
 
 test('preview completion never replaces an unrelated file in the same leaf', async () => {
   const { session, output, leaves, opened } = await fixture();
-  await session.append('前半段', '译文');
+  await session.append('前半段', '譯文');
   leaves[0].view = { file: new TFile('Other') };
   await session.complete(output);
   assert.deepEqual(opened, []);
@@ -221,7 +221,7 @@ test('a paragraph without a match still offers the source', async () => {
   ] });
   await QuickZh._test.compareParagraph(plugin);
   const { modal } = plugin.app;
-  assert.match(modal.contentEl.children[0].textContent, /找不到对应的原文段落/);
+  assert.match(modal.contentEl.children[0].textContent, /找不到對應的原文段落/);
   await modal.contentEl.children.at(-1).onclick();
   assert.deepEqual(opened, [source]);
 });

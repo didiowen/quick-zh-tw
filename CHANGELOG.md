@@ -6,13 +6,13 @@
 
 - Read translated paragraphs as they arrive. Pause, resume, cancel or minimize progress without losing your place.
 - Compare a paragraph with its source from the reading or editing menu. Links, tags, images, embeds and mobile gestures keep their normal menus.
-- Follow the `译自` property back to the original, update an existing translation or save a new copy in a chosen folder.
+- Follow the `譯自` property back to the original, update an existing translation or save a new copy in a chosen folder.
 - Check missing API keys before sending text. Review the provider and destination on first use.
 - Optionally use a locally installed Codex CLI on macOS for one note or as the selected provider. Local checkpoints allow interrupted translations to resume.
 
 ### Upgrading
 
-Existing provider settings are retained. New installations default to Google. Older translations without a `译自` link are not automatically associated with their sources. Check for an existing file before making another copy.
+Existing provider settings are retained. New installations default to Google. Older translations without a `譯自` link are not automatically associated with their sources. Check for an existing file before making another copy.
 
 ## 0.8.1
 
@@ -29,7 +29,7 @@ Existing provider settings are retained. New installations default to Google. Ol
 - Confirm each provider on first use. Offer existing translations before making another copy.
 - Pause, resume or cancel from the progress notice. Keep focus on the current note when a background translation finishes.
 - Replace subscription previews with the saved note in the same tab and compare translated paragraphs against the original.
-- Record the source note in a `译自` property, so existing translations and paragraph comparison also work on other devices and for synced notes.
+- Record the source note in a `譯自` property, so existing translations and paragraph comparison also work on other devices and for synced notes.
 - Match paragraphs individually: editing one paragraph no longer disables comparison for the whole note.
 - Offer to update the existing translation in place when the source changes, with a warning if the translation was edited by hand.
 

@@ -2,28 +2,28 @@
 
 **Translate an entire Markdown note into Chinese in Obsidian.** Read the opening paragraphs while the rest translate. Right-click a passage to compare it with the original.
 
-**一键将整篇笔记翻译成中文。** 长文边译边读，右键对照原文，保留 Markdown 格式、双链、代码块和公式。
+**一鍵將整篇筆記翻譯成中文。** 長文邊譯邊讀，右鍵對照原文，保留 Markdown 格式、雙鏈、程式碼塊和公式。
 
-[在 Obsidian 中安装 · Install](https://community.obsidian.md/plugins/quick-zh) · [中文使用指南](#中文说明) · [Translation providers](#translation-providers)
+[在 Obsidian 中安裝 · Install](https://community.obsidian.md/plugins/quick-zh) · [中文使用指南](#中文說明) · [Translation providers](#translation-providers)
 
-![Clip a paper with Obsidian Web Clipper and translate the Markdown note · 从论文剪藏到中文笔记，保留标题、斜体和公式](https://raw.githubusercontent.com/sany2ng0226-boop/quick-zh/main/docs/media/quick-zh.gif)
+![Clip a paper with Obsidian Web Clipper and translate the Markdown note · 從論文剪藏到中文筆記，保留標題、斜體和公式](https://raw.githubusercontent.com/sany2ng0226-boop/quick-zh/main/docs/media/quick-zh.gif)
 
-**Try it with a paper.** Select a passage in your browser, save it as Markdown with [Obsidian Web Clipper](https://obsidian.md/clipper), then click **译** in Obsidian. Compare the heading, italic *k* and LaTeX equation in the final frame. The Chinese text has been proofread.
+**Try it with a paper.** Select a passage in your browser, save it as Markdown with [Obsidian Web Clipper](https://obsidian.md/clipper), then click **譯** in Obsidian. Compare the heading, italic *k* and LaTeX equation in the final frame. The Chinese text has been proofread.
 
-**用论文试一试。** 在网页上选中一段论文，用 Obsidian Web Clipper 剪藏为 Markdown 笔记，再点 **译**。最后一幕高亮了小节标题、斜体变量 *k* 和公式。中文经过校对，公式源码保持不变。
+**用論文試一試。** 在網頁上選取一段論文，用 Obsidian Web Clipper 剪藏為 Markdown 筆記，再點 **譯**。最後一幕高亮了小節標題、斜體變數 *k* 和公式。中文經過校對，公式原始碼保持不變。
 
 [Albert Einstein, *On the Electrodynamics of Moving Bodies*, § 5 · English translation by Meghnad Saha, 1920, via Wikisource](https://en.wikisource.org/wiki/On_the_Electrodynamics_of_Moving_Bodies_%281920_edition%29)
 
 ## Start with one note
 
-Open an article saved with Web Clipper, a research note or a technical guide. Click **译**, review where the text will be sent and choose **开始翻译**. Google Translate is the default and needs no API key. Translation requires a network connection. Saved notes are available offline.
+Open an article saved with Web Clipper, a research note or a technical guide. Click **譯**, review where the text will be sent and choose **開始翻譯**. Google Translate is the default and needs no API key. Translation requires a network connection. Saved notes are available offline.
 
 | What you want to do | How it works |
 | --- | --- |
 | Read a long article | Follow the live preview. The saved, editable note opens in the same tab. |
-| Check a phrase | Right-click a paragraph and select **查看对应原文** for a bilingual comparison. |
-| Revisit the source | Follow **译自** in the translated note’s properties. |
-| Translate a revised note | Choose **更新译文** to replace the translation or **另存一份** to keep your edits. |
+| Check a phrase | Right-click a paragraph and select **檢視對應原文** for a bilingual comparison. |
+| Revisit the source | Follow **譯自** in the translated note’s properties. |
+| Translate a revised note | Choose **更新譯文** to replace the translation or **另存一份** to keep your edits. |
 
 [View full-size screenshots](docs/screenshots.md)
 
@@ -49,24 +49,24 @@ Choose an API provider and enter its key under **Settings → Quick Chinese Tran
 ## Usage
 
 1. Open the note you want to translate.
-2. Click the **译** ribbon icon, or run **翻译当前笔记 → 中文** from the command palette.
-3. Review the destination, provider and usage terms the first time you use each engine. Choose **开始翻译** to send the note.
-4. Pause, resume or cancel from the progress notice. Reopen it with **管理正在进行的翻译**. Requests already sent may still complete and incur charges.
-5. All providers preview completed paragraphs in order. The saved note replaces the preview in the same tab. If you switch away, use **查看译文** in the notification or run **打开最近的译文**.
+2. Click the **譯** ribbon icon, or run **翻譯目前筆記 → 中文** from the command palette.
+3. Review the destination, provider and usage terms the first time you use each engine. Choose **開始翻譯** to send the note.
+4. Pause, resume or cancel from the progress notice. Reopen it with **管理正在進行的翻譯**. Requests already sent may still complete and incur charges.
+5. All providers preview completed paragraphs in order. The saved note replaces the preview in the same tab. If you switch away, use **檢視譯文** in the notification or run **開啟最近的譯文**.
 
-New translations go beside the source by default. Set **译文文件夹** to a vault folder or use `/` for the root. The **译自** link identifies translations after sync. You can reopen, update in place or save another copy. An update stops if the file changes while the translation runs.
+New translations go beside the source by default. Set **譯文資料夾** to a vault folder or use `/` for the root. The **譯自** link identifies translations after sync. You can reopen, update in place or save another copy. An update stops if the file changes while the translation runs.
 
-Right-click a paragraph in reading or editing mode and choose **查看对应原文**. Links, images and Shift + right-click keep the usual reading menu. On mobile, select text and run **查看对应原文** from the command palette. Local paragraph fingerprints let unchanged paragraphs keep their matches after edits. Notes translated before 0.8 lack the source link, so the plugin cannot identify them automatically.
+Right-click a paragraph in reading or editing mode and choose **檢視對應原文**. Links, images and Shift + right-click keep the usual reading menu. On mobile, select text and run **檢視對應原文** from the command palette. Local paragraph fingerprints let unchanged paragraphs keep their matches after edits. Notes translated before 0.8 lack the source link, so the plugin cannot identify them automatically.
 
 ## Optional local Codex on macOS
 
-New installations default to Google. Upgrades retain your provider. To try Codex for one note, open the command palette, search for **Codex** and choose **仅本次用本机 Codex 翻译（检查 ChatGPT 登录）**. Review the note name and choose **仅翻译这篇** or cancel. To keep using Codex, select **ChatGPT 订阅（Codex）** in settings and click **检查登录**.
+New installations default to Google. Upgrades retain your provider. To try Codex for one note, open the command palette, search for **Codex** and choose **僅本次用本機 Codex 翻譯（檢查 ChatGPT 登入）**. Review the note name and choose **僅翻譯這篇** or cancel. To keep using Codex, select **ChatGPT 訂閱（Codex）** in settings and click **檢查登入**.
 
 This option requires the [Codex CLI](https://developers.openai.com/codex/cli/) signed in with ChatGPT. A desktop app alone does not establish CLI availability. The login check runs `codex login status` without note text. It cannot verify remaining usage. Translation sends text to OpenAI and uses the user's Codex allowance. The plugin does not install the CLI, copy its credentials or switch to another provider after a failure.
 
-The progress notice counts completed fragments. If Codex reports a temporary rate limit, the notice counts down, then the plugin retries the affected batch once and runs the remaining queue one batch at a time. Waiting does not use the three-minute translation timeout. To resume, open the same source and choose the one-note Codex command again. The **译** button always uses the saved provider. Completed batches survive an Obsidian restart. Changing the translatable input starts a fresh translation.
+The progress notice counts completed fragments. If Codex reports a temporary rate limit, the notice counts down, then the plugin retries the affected batch once and runs the remaining queue one batch at a time. Waiting does not use the three-minute translation timeout. To resume, open the same source and choose the one-note Codex command again. The **譯** button always uses the saved provider. Completed batches survive an Obsidian restart. Changing the translatable input starts a fresh translation.
 
-Completed batches are stored on this Mac under `~/Library/Application Support/obsidian/quick-zh/checkpoints/`. Checkpoints contain source and translated text. Saving clears the current checkpoint. After cancellation you can resume or remove it. Use **清理本库翻译断点** to review the count and confirm removal for this vault.
+Completed batches are stored on this Mac under `~/Library/Application Support/obsidian/quick-zh/checkpoints/`. Checkpoints contain source and translated text. Saving clears the current checkpoint. After cancellation you can resume or remove it. Use **清理本儲存庫翻譯斷點** to review the count and confirm removal for this vault.
 
 ## Installation
 
@@ -96,91 +96,91 @@ Add `sany2ng0226-boop/quick-zh` to [BRAT](https://github.com/TfTHacker/obsidian4
 
 ---
 
-## 中文说明
+## 中文說明
 
-**在 Obsidian 里翻译整篇 Markdown 笔记，原文和中文译文各自保留。** 打开用 Web Clipper 剪藏的外文文章、论文笔记或技术文档，点左侧的 **译**，首次确认服务商后就能开始。默认使用 Google 翻译，无需 API Key。翻译需要联网，保存后可以离线阅读。
+**在 Obsidian 裡翻譯整篇 Markdown 筆記，原文和中文譯文各自保留。** 開啟用 Web Clipper 剪藏的外文文章、論文筆記或技術文件，點左側的 **譯**，首次確認服務商後就能開始。預設使用 Google 翻譯，無需 API Key。翻譯需要聯網，儲存後可以離線閱讀。
 
-| 阅读时想做什么 | 操作 |
+| 閱讀時想做什麼 | 操作 |
 | --- | --- |
-| 不等长文全部译完就开始读 | 译文按段出现，完成后直接在同一标签页编辑。 |
-| 核对术语和句意 | 右键译文段落，选择 **查看对应原文**，进行双语对照。 |
-| 回到来源笔记 | 点译文属性中的 **译自** 链接。 |
-| 原文有了新内容 | 选择 **更新译文**。想保留手改的译文，可以 **另存一份**。 |
+| 不等長文全部譯完就開始讀 | 譯文按段出現，完成後直接在同一標籤頁編輯。 |
+| 核對術語和句意 | 右鍵譯文段落，選擇 **檢視對應原文**，進行雙語對照。 |
+| 回到來源筆記 | 點譯文屬性中的 **譯自** 連結。 |
+| 原文有了新內容 | 選擇 **更新譯文**。想保留手改的譯文，可以 **另存一份**。 |
 
-译文保留 Markdown 标题、双链目标、嵌入、围栏代码块和 LaTeX 公式。新建译文遇到重名时会自动编号。
+譯文保留 Markdown 標題、雙鏈目標、嵌入、圍欄程式碼塊和 LaTeX 公式。新建譯文遇到重名時會自動編號。
 
-[查看高清功能截图](docs/screenshots.md)
+[檢視高畫質功能截圖](docs/screenshots.md)
 
-## 翻译服务商
+## 翻譯服務商
 
-| 服务商 | 配置 | 说明 |
+| 服務商 | 配置 | 說明 |
 | --- | --- | --- |
-| Google | 无需配置 | 默认免费模式，开箱即用 |
-| DeepL | 用户自己的 DeepL API Key | 支持 Free 和 Pro 接口 |
-| DeepSeek | 用户自己的 DeepSeek API Key | 官方接口、模型预设、非思考翻译和自动重试 |
-| ChatGPT 订阅（macOS） | 本机 Codex CLI 使用 ChatGPT 登录 | 开头用小批次优先翻译，后续每批最多 32 个片段、12,000 个字符。最多两批并发，使用 Codex 额度。 |
-| OpenAI | 用户自己的 OpenAI API Key | 官方接口和模型预设 |
-| Claude | 用户自己的 Anthropic API Key | 官方 Messages API 和模型预设 |
+| Google | 無需配置 | 預設免費模式，開箱即用 |
+| DeepL | 使用者自己的 DeepL API Key | 支援 Free 和 Pro 介面 |
+| DeepSeek | 使用者自己的 DeepSeek API Key | 官方介面、模型預設、非思考翻譯和自動重試 |
+| ChatGPT 訂閱（macOS） | 本機 Codex CLI 使用 ChatGPT 登入 | 開頭用小批次優先翻譯，後續每批最多 32 個片段、12,000 個字元。最多兩批並行，使用 Codex 額度。 |
+| OpenAI | 使用者自己的 OpenAI API Key | 官方介面和模型預設 |
+| Claude | 使用者自己的 Anthropic API Key | 官方 Messages API 和模型預設 |
 
-Google 默认每篇笔记并发翻译 3 个分段，可调为 1–4。同一篇正文里完全相同的片段只请求一次。
+Google 預設每篇筆記並行翻譯 3 個分段，可調為 1–4。同一篇內文裡完全相同的片段只請求一次。
 
-DeepSeek、OpenAI 和 Claude 支持 1–6 个长文分段并发，默认并发数为 2。遇到限流或临时服务器错误时会进行有限次数的指数退避重试；Key 错误等认证问题不会反复请求。
+DeepSeek、OpenAI 和 Claude 支援 1–6 個長文分段並行，預設並行數為 2。遇到速率限制或臨時伺服器錯誤時會進行有限次數的指數退避重試；Key 錯誤等認證問題不會反覆請求。
 
-所有需要 API 的服务商都使用当前用户自己的 Key。插件不提供共享 Key，不通过作者的服务器转发请求，也不承担用户的 API 费用。
+所有需要 API 的服務商都使用目前使用者自己的 Key。外掛不提供共享 Key，不透過作者的伺服器轉發請求，也不承擔使用者的 API 費用。
 
-使用 API 引擎时，在 **设置 → Quick Chinese Translate** 中选择服务商并填写对应 Key。默认使用 Google，无需配置。
+使用 API 引擎時，在 **設定 → Quick Chinese Translate** 中選擇服務商並填寫對應 Key。預設使用 Google，無需配置。
 
 ## 使用方法
 
-1. 打开需要翻译的笔记。
-2. 点击左侧栏的 **译** 图标，或在命令面板运行 **翻译当前笔记 → 中文**。
-3. 首次使用每个引擎时，先确认内容会发给谁、如何计费和译文保存位置，再点 **开始翻译**。
-4. 在进度提示里暂停、继续或取消。点击文字不会关闭提示，点 **收起** 后可用命令 **管理正在进行的翻译** 找回。已发出的请求仍可能完成并产生费用。
-5. 所有引擎都能按段预览，开头译好就能开始阅读，保存后预览会在原标签页切换为可编辑的译文。如果已经切到别处，点通知里的 **查看译文** 或运行 **打开最近的译文** 即可。
+1. 開啟需要翻譯的筆記。
+2. 點選左側欄的 **譯** 圖示，或在命令面板執行 **翻譯目前筆記 → 中文**。
+3. 首次使用每個引擎時，先確認內容會傳送給誰、如何計費和譯文儲存位置，再點 **開始翻譯**。
+4. 在進度提示裡暫停、繼續或取消。點選文字不會關閉提示，點 **收起** 後可用命令 **管理正在進行的翻譯** 找回。已發出的請求仍可能完成併產生費用。
+5. 所有引擎都能按段預覽，開頭譯好就能開始閱讀，儲存後預覽會在原標籤頁切換為可編輯的譯文。如果已經切到別處，點通知裡的 **檢視譯文** 或執行 **開啟最近的譯文** 即可。
 
-新译文默认放在原文旁边。可以在 **译文文件夹** 填写库内路径，例如 `译文/阅读`，或用 `/` 指定根目录。更新会保留原位置，翻译期间手动改过的文件不会被覆盖。
+新譯文預設放在原文旁邊。可以在 **譯文資料夾** 填寫儲存庫內路徑，例如 `譯文/閱讀`，或用 `/` 指定根目錄。更新會保留原位置，翻譯期間手動改過的檔案不會被覆蓋。
 
-译文的属性里会记下 `译自: [[原笔记]]`，点一下就能回到原文；换设备或同步后也能认出译文。再次翻译同一篇笔记时，可以打开已有译文、用新原文更新这份译文，或另存一份；译文改过时会先提醒。在编辑或阅读视图右键点击译文段落，选择 **查看对应原文**。右键链接或图片、或按住 Shift 右键，仍是原菜单。手机上选中文字后，在命令面板运行 **查看对应原文**。改动某一段只影响这一段的对照；增删段落后，新加的段落没有对应原文。0.7 及更早版本生成的译文没有 `译自` 属性，不会被自动识别。
+譯文的屬性裡會記下 `譯自: [[原筆記]]`，點一下就能回到原文；換裝置或同步後也能認出譯文。再次翻譯同一篇筆記時，可以開啟已有譯文、用新原文更新這份譯文，或另存一份；譯文改過時會先提醒。在編輯或閱讀檢視右鍵點選譯文段落，選擇 **檢視對應原文**。右鍵連結或圖片、或按住 Shift 右鍵，仍是原選單。手機上選取文字後，在命令面板執行 **檢視對應原文**。改動某一段隻影響這一段的對照；增刪段落後，新加的段落沒有對應原文。0.7 及更早版本產生的譯文沒有 `譯自` 屬性，不會被自動辨識。
 
-## 可选的本机 Codex（macOS）
+## 可選的本機 Codex（macOS）
 
-升级保留原来的引擎设置。打开笔记，在命令面板搜 **Codex**，选择 **仅本次用本机 Codex 翻译（检查 ChatGPT 登录）**。核对笔记名后点 **仅翻译这篇**，下次仍用原来的引擎。要长期使用，可在插件设置里选择 **ChatGPT 订阅（Codex）**，再点 **检查登录**。
+升級保留原來的引擎設定。開啟筆記，在命令面板搜 **Codex**，選擇 **僅本次用本機 Codex 翻譯（檢查 ChatGPT 登入）**。核對筆記名後點 **僅翻譯這篇**，下次仍用原來的引擎。要長期使用，可在外掛設定裡選擇 **ChatGPT 訂閱（Codex）**，再點 **檢查登入**。
 
-需要安装 [Codex CLI](https://developers.openai.com/codex/cli/) 并使用 ChatGPT 登录。只安装桌面应用不一定能找到 CLI。检查只运行 `codex login status`，不发送笔记，也不能验证剩余额度。翻译时会将待译内容发送给 OpenAI 并使用本人的 Codex 额度。插件不会自动安装 CLI、复制登录凭据或在失败后换用其他服务。
+需要安裝 [Codex CLI](https://developers.openai.com/codex/cli/) 並使用 ChatGPT 登入。只安裝桌面應用不一定能找到 CLI。檢查只執行 `codex login status`，不傳送筆記，也不能驗證剩餘額度。翻譯時會將待譯內容傳送給 OpenAI 並使用本人的 Codex 額度。外掛不會自動安裝 CLI、複製登入憑據或在失敗後換用其他服務。
 
-进度提示显示已译片段数。遇到临时限流会显示倒计时，到期后自动重试受影响的批次一次，后续改为一次翻一批。等待时间单独计时，每次翻译仍有三分钟。如果中断，重开同一篇原文，在命令面板搜索 Codex，选择「仅本次用本机 Codex 翻译」即可续翻。侧栏的「译」始终使用已保存的引擎。重启 Obsidian 后仍可续翻；修改待译内容会开始一轮新翻译。
+進度提示顯示已譯片段數。遇到臨時限流會顯示倒計時，到期後自動重試受影響的批次一次，後續改為一次翻一批。等待時間單獨計時，每次翻譯仍有三分鐘。如果中斷，重開同一篇原文，在命令面板搜尋 Codex，選擇「僅本次用本機 Codex 翻譯」即可續翻。側欄的「譯」始終使用已儲存的引擎。重啟 Obsidian 後仍可續翻；修改待譯內容會開始一輪新翻譯。
 
-已完成批次暂存在本机 `~/Library/Application Support/obsidian/quick-zh/checkpoints/`，断点含原文和译文片段，保存成功后自动清理本次断点。取消后如已有断点，可继续翻译或点 **清除此断点**。命令 **清理本库翻译断点** 会先确认数量，无法识别所属库的旧断点会保留。
+已完成批次暫存在本機 `~/Library/Application Support/obsidian/quick-zh/checkpoints/`，斷點含原文和譯文片段，儲存成功後自動清理本次斷點。取消後如已有斷點，可繼續翻譯或點 **清除此斷點**。命令 **清理本儲存庫翻譯斷點** 會先確認數量，無法辨識所屬庫的舊斷點會保留。
 
-## 安装
+## 安裝
 
-### Obsidian 社区插件市场
+### Obsidian 社群外掛市場
 
-1. 打开 Obsidian 的 **设置 → 第三方插件 → 浏览**。
-2. 搜索 **Quick Chinese Translate**。
-3. 点击 **安装**，然后 **启用**。
+1. 開啟 Obsidian 的 **設定 → 第三方外掛 → 瀏覽**。
+2. 搜尋 **Quick Chinese Translate**。
+3. 點選 **安裝**，然後 **啟用**。
 
-也可以[在 Obsidian 中打开插件页面](obsidian://show-plugin?id=quick-zh)。
+也可以[在 Obsidian 中開啟外掛頁面](obsidian://show-plugin?id=quick-zh)。
 
-### 手动安装
+### 手動安裝
 
-将 `main.js` 和 `manifest.json` 放入库目录下的 `.obsidian/plugins/quick-zh/`，然后前往 **设置 → 第三方插件** 启用 **Quick Chinese Translate**。
+將 `main.js` 和 `manifest.json` 放入庫目錄下的 `.obsidian/plugins/quick-zh/`，然後前往 **設定 → 第三方外掛** 啟用 **Quick Chinese Translate**。
 
 ### BRAT
 
-在 [BRAT](https://github.com/TfTHacker/obsidian42-brat) 中添加仓库 `sany2ng0226-boop/quick-zh`。
+在 [BRAT](https://github.com/TfTHacker/obsidian42-brat) 中新增倉庫 `sany2ng0226-boop/quick-zh`。
 
-## 隐私与 API Key
+## 隱私與 API Key
 
-- 待翻译文本发送给所选服务商。订阅模式通过标准输入把当前笔记需要翻译的片段交给本机 Codex CLI，由 OpenAI 处理。
-- API Key 属于各个用户，不会内置在插件中，也不会上传到公开仓库。
-- 优先使用 Obsidian 的 SecretStorage 保存密钥。旧版缺少这项功能时，密钥可能保存在插件的 data.json 中。请勿分享或同步含有密钥的文件。
-- 插件不收集分析数据，也不会通过自己的服务器中转翻译内容。
-- 如果笔记包含敏感信息，请先确认所选服务商的隐私条款符合你的需求。
+- 待翻譯文字傳送給所選服務商。訂閱模式透過標準輸入把目前筆記需要翻譯的片段交給本機 Codex CLI，由 OpenAI 處理。
+- API Key 屬於各個使用者，不會內建在外掛中，也不會上傳到公開倉庫。
+- 優先使用 Obsidian 的 SecretStorage 儲存金鑰。舊版缺少這項功能時，金鑰可能儲存在外掛的 data.json 中。請勿分享或同步含有金鑰的檔案。
+- 外掛不收集分析資料，也不會透過自己的伺服器中轉翻譯內容。
+- 如果筆記包含敏感資訊，請先確認所選服務商的隱私條款符合你的需求。
 
-## Technical reference · 技术参考
+## Technical reference · 技術參考
 
-[Command IDs and behavior · 命令与行为](docs/commands.md)
+[Command IDs and behavior · 命令與行為](docs/commands.md)
 
 ## License
 
