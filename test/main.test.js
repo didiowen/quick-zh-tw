@@ -162,7 +162,7 @@ test('Claude provider uses the Messages API schema and separate credentials', as
   const settings = {
     provider: 'claude',
     claudeKey: 'claude-test-key',
-    claudeModel: 'claude-sonnet-5',
+    claudeModel: 'claude-sonnet-5-5',
     claudeConcurrency: 2,
   };
   assert.equal(await translateMarkdownText('Translate this paragraph.', settings), 'Translate this paragraph.');
@@ -171,9 +171,11 @@ test('Claude provider uses the Messages API schema and separate credentials', as
   assert.equal(request.url, 'https://api.anthropic.com/v1/messages');
   assert.equal(request.headers['x-api-key'], 'claude-test-key');
   assert.equal(request.headers['anthropic-version'], '2023-06-01');
-  assert.equal(payload.model, 'claude-sonnet-5');
+  assert.equal(payload.model, 'claude-sonnet-5-5');
   assert.equal(payload.messages[0].role, 'user');
   assert.equal(typeof payload.system, 'string');
+  assert.equal('temperature' in payload, false);
+  assert.deepEqual(payload.output_config, { effort: 'low' });
 });
 
 test('all AI providers use their own bounded concurrency setting', () => {
