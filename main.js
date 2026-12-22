@@ -1701,7 +1701,7 @@ class QuickZhSettingTab extends PluginSettingTab {
       new Setting(c).setName('Claude API Key').setDesc('使用你自己的 Key，僅儲存在 Obsidian 本機 SecretStorage')
         .addText(t => { t.inputEl.type = 'password'; t.setValue(s.claudeKey).onChange(v => { s.claudeKey = v.trim(); save(); }); });
       new Setting(c).setName('Claude 模型')
-        .addDropdown(d => d.addOption('claude-sonnet-5-5', 'Claude Sonnet 5.5').addOption('claude-haiku-5-5', 'Claude Haiku 5.5（便宜）').addOption('claude-opus-5-5', 'Claude Opus 5.5')
+        .addDropdown(d => d.addOption('claude-sonnet-5-5', 'Claude Sonnet 5.5').addOption('claude-haiku-5-5', 'Claude Haiku 5.5（便宜）').addOption('claude-opus-5-6', 'Claude Opus 5.6').addOption('claude-opus-5-5', 'Claude Opus 5.5')
           .setValue(s.claudeModel).onChange(v => { s.claudeModel = v; save(); }));
       new Setting(c).setName('Claude 並行數').setDesc('同時翻譯的分段數，預設 2；遇到速率限制會自動退避重試')
         .addSlider(sl => sl.setLimits(1, 6, 1).setDynamicTooltip().setValue(s.claudeConcurrency).onChange(v => { s.claudeConcurrency = v; save(); }));
